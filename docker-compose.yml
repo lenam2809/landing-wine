@@ -1,0 +1,30 @@
+version: '3'
+
+services:
+  web:
+    container_name: vinoy_landing
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - backend
+
+  backend:
+    container_name: vinoy_backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "4000:4000"
+    environment:
+      - DATABASE_URL=file:/app/dev.db
+      - PORT=4000
+      - ADMIN_TOKEN=admin-secret-123
+    volumes:
+      - ./backend/dev.db:/app/dev.db
